@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeStream Ultimate</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <h1 class="logo">VibeStream</h1>
+      <div>
+        <a href="#trending">Trending</a>
+        <a href="#hollywood">Hollywood</a>
+        <a href="#pricing">Plans</a>
+        <a href="login.html" class="login-btn">Login</a>
+      </div>
+    </nav>
+
+   
+
+      <div class="hero-content">
+        <h2>Unlimited Movies & Shows</h2>
+        <p>Watch anywhere. Cancel anytime.</p>
+        <button onclick="openTrailer()">▶ Watch Trailer</button>
+      </div>
+    </header>
+
+    <!-- TRENDING SECTION -->
+    <section id="trending" class="section">
+      <h2>Trending Now - Salman Khan Trailers</h2>
+      <div class="movie-row" id="trending-row">
+        <!-- JS will populate real posters -->
+      </div>
+    </section>
+
+    <!-- HOLLYWOOD SECTION -->
+    <section id="hollywood" class="section">
+      <h2>Hollywood Blockbusters</h2>
+      <div class="movie-row" id="hollywood-row">
+        <!-- JS simulated API -->
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing">
+      <h2>Choose Your Plan</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Basic</h3>
+          <p>$5/month</p>
+          <ul>
+            <li>720p Quality</li>
+            <li>1 Device</li>
+          </ul>
+          <button>Subscribe</button>
+        </div>
+        <div class="plan popular">
+          <h3>Standard</h3>
+          <p>$10/month</p>
+          <ul>
+            <li>1080p Quality</li>
+            <li>2 Devices</li>
+          </ul>
+          <button>Subscribe</button>
+        </div>
+        <div class="plan">
+          <h3>Premium</h3>
+          <p>$15/month</p>
+          <ul>
+            <li>4K Quality</li>
+            <li>4 Devices</li>
+          </ul>
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 VibeStream Ultimate. All Rights Reserved.</p>
+    </footer>
+
+    <!-- TRAILER POPUP -->
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <span onclick="closeTrailer()">✖</span>
+        <video controls autoplay width="800">
+          <source
+            src="https://www.w3schools.com/html/mov_bbb.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </div>
+    </div>
+
+    <script>
+      // LOADING SCREEN
+      window.addEventListener("load", () => {
+        document.getElementById("loader").style.display = "none";
+      });
+
+      // HERO CAROUSEL
+      let slides = document.querySelectorAll(".slide");
+      let index = 0;
+      setInterval(() => {
+        slides[index].classList.remove("active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("active");
+      }, 4000);
+
+      // POPUP
+      function openTrailer() {
+        document.getElementById("popup").style.display = "flex";
+      }
+      function closeTrailer() {
+        document.getElementById("popup").style.display = "none";
+      }
+
+      // SIMULATED MOVIE POSTERS API
+      const trendingMovies = [
+        {
+          title: "Bajrangi Bhaijaan",
+          poster:
+            "https://upload.wikimedia.org/wikipedia/en/4/4b/Bajrangi_Bhaijaan_poster.jpg",
+          trailer: "https://www.youtube.com/embed/4s1N3jWvZJY",
+        },
+        {
+          title: "Sultan",
+          poster:
+            "https://upload.wikimedia.org/wikipedia/en/f/fc/Sultan_2016_film_poster.jpg",
+          trailer: "https://www.youtube.com/embed/vmH6Jh4A4QY",
+        },
+        {
+          title: "Kick",
+          poster:
+            "https://upload.wikimedia.org/wikipedia/en/c/cf/Kick2014filmposter.jpg",
+          trailer: "https://www.youtube.com/embed/5KjKk9r8u4Y",
+        },
+      ];
+
+      const hollywoodMovies = [
+        {
+          title: "Inception",
+          poster:
+            "https://upload.wikimedia.org/wikipedia/en/7/7f/Inception_ver3.jpg",
+          trailer: "https://www.youtube.com/embed/YoHD9XEInc0",
+        },
+        {
+          title: "Avengers Endgame",
+          poster:
+            "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg",
+          trailer: "https://www.youtube.com/embed/TcMBFSGVi1c",
+        },
+      ];
+
+      function loadMovies() {
+        const trendingRow = document.getElementById("trending-row");
+        trendingMovies.forEach((m) => {
+          let div = document.createElement("div");
+          div.className = "movie-card";
+          div.innerHTML = `<img src="${m.poster}" onclick="openTrailer()"/><div class="overlay">▶ Play</div>`;
+          trendingRow.appendChild(div);
+        });
+
+        const hollywoodRow = document.getElementById("hollywood-row");
+        hollywoodMovies.forEach((m) => {
+          let div = document.createElement("div");
+          div.className = "movie-card";
+          div.innerHTML = `<img src="${m.poster}" onclick="openTrailer()"/><div class="overlay">▶ Play</div>`;
+          hollywoodRow.appendChild(div);
+        });
+      }
+
+      window.onload = loadMovies;
+    </script>
+  </body>
+</html>
